@@ -1,0 +1,23 @@
+# ZeroStats configuration
+#
+# /zerostats          -> shows how many commands it would run (changes nothing)
+# /zerostats confirm  -> runs "command" once per stat for EVERY player currently on the whitelist
+# /zerostats reload   -> re-reads this file
+#
+# The whitelist is read fresh each time, so it always follows whoever is whitelisted right now.
+# %player% and %stat% are filled in. Commands run as the console.
+command: "setstat %player% %stat% 0"
+
+stats:
+  - bestcombo
+  - combo
+  - deaths
+  - kills
+
+messages:
+  prefix: "&8[&cZeroStats&8] &r"
+  preview: "&eThis sets &f%stats%&e to 0 for &f%players%&e whitelisted players (&f%commands%&e commands). Run &f/zerostats confirm&e to continue."
+  done: "&aRan &f%commands%&a commands for &f%players%&a whitelisted players."
+  empty: "&cNo whitelisted players or no stats configured - nothing to do."
+  reloaded: "&aZeroStats config reloaded."
+  no-permission: "&cYou don't have permission to do that."
